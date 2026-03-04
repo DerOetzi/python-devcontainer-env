@@ -1,0 +1,79 @@
+[build-system]
+requires = [
+    "setuptools>=68",
+    "setuptools-scm[toml]>=8",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "helloworld"
+dynamic = ["version"]
+description = "A simple Hello World example project"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "DerOetzi" }]
+requires-python = ">=3.13"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+dependencies = [
+    "aiohttp==3.13.3",
+    "click==8.3.1",
+    "loguru==0.7.3",
+    "pydantic==2.12.5",
+    "rich==14.3.3"
+]
+
+[project.scripts]
+helloworld = "helloworld.__main__:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.0.2",
+    "pytest-cov==7.0.0",
+    "ruff==0.15.4",
+    "setuptools-scm[toml]==9.2.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["helloworld*"]
+exclude = ["tests*"]
+
+[tool.setuptools]
+py-modules = ["helloworld"]
+
+[tool.setuptools_scm]
+version_scheme = "post-release"
+local_scheme = "node-and-date"
+fallback_version = "0.0.0"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["solaredge2mqtt"]
+branch = true
+omit = [
+    "*/tests/*",
+    "*/__pycache__/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

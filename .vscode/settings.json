@@ -1,0 +1,32 @@
+{
+  "python.terminal.activateEnvironment": true,
+  "python.languageServer": "Pylance",
+  "python.analysis.typeCheckingMode": "standard",
+  "python.analysis.autoImportCompletions": true,
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll": "explicit",
+      "source.organizeImports": "explicit"
+    }
+  },
+  "ruff.enable": true,
+  "errorLens.enabledDiagnosticLevels": [
+    "error",
+    "warning",
+    "info",
+    "hint"
+  ],
+  "errorLens.delayMode": "debounce",
+  "errorLens.delay": 500,
+  "errorLens.fontSize": "0.8em",
+  "errorLens.fontWeight": "200",
+  "errorLens.onSave": true,
+  "errorLens.gutterIconsEnabled": true,
+  "python.testing.pytestArgs": [
+    "helloworld/tests"
+  ],
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestEnabled": true
+}

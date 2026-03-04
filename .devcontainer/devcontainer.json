@@ -1,0 +1,17 @@
+{
+  "name": "Python 3.13",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "postCreateCommand": "python -m venv .venv && .venv/bin/pip install -e helloworld[dev]",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "github.vscode-pull-request-github",
+        "github.remotehub",
+        "usernamehw.errorlens"
+      ]
+    }
+  }
+}
